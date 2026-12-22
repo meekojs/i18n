@@ -6,9 +6,10 @@ import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 
-import { createFixture } from '../../../scripts/test-support/fixture.ts'
 import { createI18n } from '../dist/index.js'
 import { compileCatalog, messageParameters } from '../dist/messages.js'
+import { meekoCli as cli } from '../scripts/meeko-package.mjs'
+import { createFixture } from '../scripts/test-support/fixture.ts'
 
 test('runtime compiles placeholders and plurals', () => {
 	const catalog = compileCatalog({ hello: 'Hola {name}', items: { plural: 'count', forms: { one: '{count} elemento', other: '{count} elementos' } } }, 'es.json')
@@ -64,7 +65,6 @@ test('external module generates typed keys, builds SSR, and removes its types wh
 	const temporary = join(packageRoot, '.meeko', 'tests')
 	const fixture = await createFixture(null, temporary, 'consumer-', { links: { '@meekojs/i18n': packageRoot } })
 	const { root } = fixture
-	const cli = fileURLToPath(new URL('./cli.js', import.meta.resolve('@meekojs/meeko')))
 	async function put(path, contents) {
 		const file = join(root, path)
 		await mkdir(dirname(file), { recursive: true })
@@ -117,7 +117,6 @@ test('<I18nT>, multilingual namespaces, usePageI18n and og:locale work in a real
 	const temporary = join(packageRoot, '.meeko', 'tests')
 	const fixture = await createFixture(null, temporary, 'rich-app-', { links: { '@meekojs/i18n': packageRoot } })
 	const { root } = fixture
-	const cli = fileURLToPath(new URL('./cli.js', import.meta.resolve('@meekojs/meeko')))
 	const env = { ...process.env, NODE_OPTIONS: '--max-old-space-size=8192' }
 	async function put(path, contents) {
 		const file = join(root, path)
@@ -224,7 +223,6 @@ test('prefix_except_default generates /en routes from the same pages, with lang,
 	const { root } = fixture
 	const shellFixture = await createFixture(null, temporary, 'shell-')
 	const { root: shell } = shellFixture
-	const cli = fileURLToPath(new URL('./cli.js', import.meta.resolve('@meekojs/meeko')))
 	async function put(path, contents) {
 		const file = join(root, path)
 		await mkdir(dirname(file), { recursive: true })

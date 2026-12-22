@@ -1,6 +1,6 @@
 // The module declares its catalogs with `addWatchFile`, so `meeko dev` runs its setup again when one
-// changes and messages.d.ts follows the keys without a restart. The dev side is covered by
-// packages/meeko/tests/framework-module-watch.test.ts.
+// changes and messages.d.ts follows the keys without a restart. The dev side is covered by the
+// tests of the core (tests/framework-module-watch.test.ts in meekojs/meeko).
 import assert from 'node:assert/strict'
 import { mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'

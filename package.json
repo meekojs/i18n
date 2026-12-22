@@ -8,12 +8,11 @@
 	],
 	"homepage": "https://i18n.meekojs.com",
 	"bugs": {
-		"url": "https://github.com/meekojs/meeko/issues"
+		"url": "https://github.com/meekojs/i18n/issues"
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/meekojs/meeko.git",
-		"directory": "packages/i18n"
+		"url": "git+https://github.com/meekojs/i18n.git"
 	},
 	"license": "MIT",
 	"sideEffects": [
@@ -42,21 +41,35 @@
 		"CHANGELOG.md"
 	],
 	"scripts": {
-		"build": "node ../../scripts/build-package.mjs && node scripts/copy-components.mjs",
-		"check": "node ../../scripts/typecheck.mjs -p tsconfig.json",
+		"build": "node scripts/build-package.mjs && node scripts/copy-components.mjs",
+		"check": "tsc -p tsconfig.json --noEmit",
+		"format": "prettier . --write",
+		"format:check": "prettier . --check",
 		"lint": "eslint .",
 		"prepack": "pnpm run build",
-		"test": "node --test tests/*.test.mjs"
+		"test": "pnpm run build && node --test tests/*.test.mjs"
 	},
 	"devDependencies": {
-		"@meekojs/meeko": "workspace:*",
-		"@types/node": "catalog:",
-		"typescript": "catalog:",
-		"vite": "catalog:"
+		"@meekojs/eslint-plugin": "^1.16.0",
+		"@meekojs/meeko": "^2.7.0",
+		"@meekojs/prettier-plugin": "^1.16.0",
+		"@types/node": "^24.19.2",
+		"@typescript/typescript6": "6.0.2",
+		"esbuild": "0.28.2",
+		"eslint": "10.15.0",
+		"globals": "17.14.0",
+		"happy-dom": "^21.0.4",
+		"jiti": "2.7.0",
+		"prettier": "^3.10.1",
+		"prettier-plugin-css-order": "2.2.0",
+		"prettier-plugin-packagejson": "3.1.0",
+		"typescript": "7.0.2",
+		"vite": "8.3.8"
 	},
 	"peerDependencies": {
 		"@meekojs/meeko": ">=2 <3"
 	},
+	"packageManager": "pnpm@12.14.0",
 	"engines": {
 		"node": ">=24"
 	},

@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
-import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -145,12 +144,11 @@ test("rememberLocale writes the cookie for the document's host", () => {
 })
 
 /**
- * The real <I18nT>, compiled and run against the same runtime in SSR and over a DOM. happy-dom is the
- * core's test dependency: this package only needs it here.
+ * The real <I18nT>, compiled and run against the same runtime in SSR and over a DOM.
  */
 test('<I18nT> renders, hydrates and updates inside the sentence, with values as text', { timeout: 120_000 }, async () => {
 	const packageRoot = fileURLToPath(new URL('..', import.meta.url))
-	const { Window } = createRequire(join(packageRoot, '..', 'meeko', 'package.json'))('happy-dom')
+	const { Window } = await import('happy-dom')
 	const { compile } = await import('@meekojs/meeko/compiler')
 	await mkdir(join(packageRoot, '.meeko', 'tests'), { recursive: true })
 	const directory = await mkdtemp(join(packageRoot, '.meeko', 'tests', 'rich-'))
