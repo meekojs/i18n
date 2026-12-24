@@ -1,5 +1,9 @@
 # Cambios de Meeko i18n
 
+## Sin publicar
+
+- `<I18nT>` usa `if` en lugar de su alias `if:when`, que queda obsoleto en Meeko y se elimina en la 3.0 ([meeko#873](https://github.com/meekojs/meeko/issues/873)). No cambia lo que pinta.
+
 ## 2.7.1 — 2026-12-23
 
 - El paquete se publica desde su propio repositorio, sin cambios funcionales.
