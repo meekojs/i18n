@@ -13,11 +13,11 @@ Catálogos tipados, runtime y módulo de traducción de Meeko. Repositorio de un
 
 ## Comandos
 
-Requiere Node.js 24+ y pnpm 12.14.0.
+Requiere Bun 1.5.0 y Node.js 24+: Bun instala, construye, comprueba los tipos y ejecuta las pruebas unitarias; ESLint y Prettier usan Node.js.
 
-- `pnpm install`, `pnpm build`, `pnpm check`, `pnpm lint`, `pnpm format:check`.
-- `pnpm test` construye y ejecuta `tests/*.test.mjs`.
-- Las pruebas leen `dist/`: para una sola, `pnpm build` y después `node --test tests/<archivo>.test.mjs`.
+- `bun install`, `bun run build`, `bun run check`, `bun run lint`, `bun run format:check`. Con `run`: `bun build` y `bun test` son órdenes propias de Bun, no los scripts.
+- `bun run test` construye y ejecuta `tests/*.test.mjs`; `bun run test:unit`, sin construir.
+- Las pruebas leen `dist/`: para una sola, `bun run build` y después `bun test tests/<archivo>.test.mjs --timeout 240000` (sin él, Bun corta cada prueba a los 5 s). Se escriben con `node:test` y también pasan con `node --test`, que es como las ejecuta `core-main.yml`.
 
 ## Reglas
 
@@ -25,6 +25,7 @@ Requiere Node.js 24+ y pnpm 12.14.0.
 - `@meekojs/meeko/i18n` conserva la implementación anterior por compatibilidad. Las funciones nuevas van aquí, no en el núcleo.
 - Las claves y los parámetros son parte de los tipos públicos: un cambio ahí se prueba también en `tests/types/`.
 - TypeScript, identificadores en inglés y JSDoc público en español. Los imports relativos en `src/` no llevan `.js`. No edites `dist/`.
+- Los avisos de Dependabot no leen `bun.lock`: `audit.yml` ejecuta cada día `bun audit` y falla con una vulnerabilidad alta o crítica.
 - `@meekojs/meeko` es peer y devDependency: si usas algo nuevo del núcleo, sube el mínimo del peer. `core-main.yml` prueba cada día contra su `main`.
 
 ## Git
