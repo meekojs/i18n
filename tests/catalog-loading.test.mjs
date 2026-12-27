@@ -2,20 +2,32 @@
 // promises the test resolves itself: every namespace of a document or a navigation is requested at once,
 // and the result (merge order, the error of a failed catalog) does not depend on which one arrives first.
 import assert from 'node:assert/strict'
-import { registerHooks } from 'node:module'
+import nodeModule from 'node:module'
 import test from 'node:test'
 
 const catalogs = (globalThis.__meekoI18nTestCatalogs = {})
-const manifest = registerHooks({
-	resolve(specifier, context, next) {
-		if (specifier === 'virtual:meeko-i18n') return { url: 'data:text/javascript,export const catalogs = globalThis.__meekoI18nTestCatalogs', shortCircuit: true }
-		return next(specifier, context)
-	},
-})
-const { default: plugin } = await import('../dist/plugin.js')
+const { default: plugin } = await importWithManifest('../dist/plugin.js')
 const { i18nContext } = await import('../dist/context.js')
 const { compileCatalog } = await import('../dist/messages.js')
-manifest.deregister()
+
+/** Imports `path` with the manifest of the catalogs, which only a build of Vite provides, replaced by `catalogs`. */
+async function importWithManifest(path) {
+	const specifier = 'virtual:meeko-i18n'
+	const contents = 'export const catalogs = globalThis.__meekoI18nTestCatalogs'
+	// Bun does not implement `registerHooks`, and Node.js has no plugins of modules.
+	if (process.versions.bun) {
+		globalThis.Bun.plugin({ name: specifier, setup: (build) => build.module(specifier, () => ({ contents, loader: 'js' })) })
+		return import(path)
+	}
+	const hooks = nodeModule.registerHooks({
+		resolve: (requested, context, next) => (requested === specifier ? { url: `data:text/javascript,${contents}`, shortCircuit: true } : next(requested, context)),
+	})
+	try {
+		return await import(path)
+	} finally {
+		hooks.deregister()
+	}
+}
 
 /** A catalog whose module arrives when the test says so; `requests` counts its imports. */
 function deferred(locale, name, requests) {
