@@ -8,7 +8,7 @@ Catálogos tipados, runtime y módulo de traducción de Meeko. Repositorio de un
 - `src/messages.ts`, `routing.ts`: mensajes y rutas por idioma, sin depender del navegador.
 - `src/runtime.ts`, `use-i18n.ts`, `context.ts`, `plugin.ts`, `server.ts`: lo que se ejecuta en la aplicación.
 - `src/app/components/`: componentes `.meeko`.
-- `scripts/`: construcción de `dist/`. `meeko-package.mjs` es el único sitio que sabe dónde están los archivos del `@meekojs/meeko` instalado.
+- `scripts/`: auxiliares de las pruebas. `meeko-package.mjs` es el único sitio que sabe dónde están los archivos del `@meekojs/meeko` instalado. `dist/` lo construye `meeko build-module` (`bun run build`), sin `src/virtual.d.ts`, que solo sirve aquí.
 - `tests/`: pruebas `node:test`; `tests/types/` comprueba los tipos públicos.
 
 ## Comandos
